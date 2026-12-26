@@ -1,5 +1,9 @@
+import { useRoutes } from 'react-router';
+import { appRoutes } from './routing/routes';
+
 function App() {
-  return <div>Quiz App</div>;
+  const element = useRoutes(appRoutes);
+  return element;
 }
 
 export default App;
