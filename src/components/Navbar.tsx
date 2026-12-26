@@ -10,7 +10,7 @@ export function Navbar() {
 
   return (
     <header>
-      <nav className="flex justify-between items-center bg-gray-800 px-4 py-2 text-white">
+      <nav className="flex justify-between items-center py-2 text-white">
         <Link
           to="/"
           style={{
