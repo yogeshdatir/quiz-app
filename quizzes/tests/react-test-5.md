@@ -1,5 +1,6 @@
 ---
 title: React Test 5
+tech: React
 minutes: 15
 ---
 

@@ -16,6 +16,7 @@ A local, single-user app for taking timed MCQ tests written in Markdown, with hi
 | Test screen | No navigation, scores or answers | No distractions | ✅ |
 | Navigation | One top bar (Library, History) with the current page highlighted, using `NavLink` | Shows where you are | ✅ |
 | Answer review | Accordion | Scan all, open only what is needed | ✅ |
+| Tech filter | Library and History filter by the quiz's `tech`; topics only feed weak topics | A quiz has one tech but many topics | ✅ |
 | History filter | Dropdown (shadcn `Select`) | Stays compact and matches the app's style | ✅ |
 | Score chart | Area chart of full attempts, with a 70% pass line and status-colored points | Shows progress against the target | ✅ |
 | Quiz loading | `import.meta.glob`, no Import button | Edits reload by themselves in `yarn dev` | ✅ |
@@ -97,18 +98,19 @@ Types live in `src/types/` and are the single source of truth. An attempt stores
 ## Creating quizzes with any AI
 
 1. Copy the prompt below into any AI assistant and fill in the `[brackets]`.
-2. Save the result as `quizzes/tests/[topic]-test-[n].md`. Use a new filename: the name is the quiz ID, and history depends on it.
+2. Save the result as `quizzes/tests/[tech]-test-[n].md`. Use a new filename: the name is the quiz ID, and history depends on it.
 3. Run `yarn dev` and check the Library for import errors.
 4. To edit a quiz you've already taken, save it under a new filename, or old scores may change.
 
 ````text
-Create a multiple-choice quiz about [TOPIC] at [LEVEL] level.
+Create a multiple-choice quiz about [TECH] (focus: [TOPICS]) at [LEVEL] level.
 12 questions, 15 minutes. Do not repeat these: [TOPICS OR QUESTIONS TO AVOID]
 
 Reply with only the file contents, in exactly this format:
 
 ---
-title: "[TOPIC] Test [N]"
+title: "[TECH] Test [N]"
+tech: [TECH]
 minutes: 15
 ---
 
@@ -130,6 +132,7 @@ return <div>{count && <Badge />}</div>;
 
 Format rules:
 - Start with the --- block. minutes is a plain number.
+- tech is one name, spelled the same in every quiz: React, JavaScript or TypeScript.
 - Each question starts with "## Q<number>".
 - "topic:" comes first, then the question text. Use a few consistent topic names.
 - Code blocks start at the beginning of the line with ```.

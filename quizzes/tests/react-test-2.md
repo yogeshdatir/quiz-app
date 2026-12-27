@@ -1,5 +1,6 @@
 ---
 title: React Test 2
+tech: React
 minutes: 15
 ---
 

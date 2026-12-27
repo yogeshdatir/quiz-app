@@ -61,7 +61,11 @@ export const parseQuiz = (id: string, raw: string): Quiz => {
   const match = FRONTMATTER.exec(raw.replace(/\r\n/g, '\n'));
   if (!match) throw new Error('Missing frontmatter');
 
-  const meta = parse(match[1]) as { title?: unknown; minutes?: unknown } | null;
+  const meta = parse(match[1]) as {
+    title?: unknown;
+    minutes?: unknown;
+    tech?: unknown;
+  } | null;
   const title = meta?.title;
   const minutes = meta?.minutes;
   if (typeof title !== 'string') throw new Error('Missing title');
@@ -71,5 +75,6 @@ export const parseQuiz = (id: string, raw: string): Quiz => {
   const questions = splitQuestions(match[2]).map(parseQuestion);
   if (!questions.length) throw new Error('No questions found');
 
-  return { id, title, minutes, questions };
+  const tech = typeof meta?.tech === 'string' ? meta.tech : 'General';
+  return { id, title, tech, minutes, questions };
 };

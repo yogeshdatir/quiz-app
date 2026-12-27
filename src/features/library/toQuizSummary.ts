@@ -12,6 +12,7 @@ export const toQuizSummary = (quiz: Quiz, attempts: Attempt[]): QuizSummary => {
   return {
     id: quiz.id,
     title: quiz.title,
+    tech: quiz.tech,
     questionCount: quiz.questions.length,
     minutes: quiz.minutes,
     attemptCount: full.length,

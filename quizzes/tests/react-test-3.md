@@ -1,5 +1,6 @@
 ---
 title: React Test 3
+tech: React
 minutes: 15
 ---
 

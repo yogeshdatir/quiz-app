@@ -4,6 +4,7 @@ import type { OptionValue, Question, QuizId } from './quiz';
 export type QuizSummary = {
   id: QuizId;
   title: string;
+  tech: string;
   questionCount: number;
   minutes: number;
   attemptCount: number;

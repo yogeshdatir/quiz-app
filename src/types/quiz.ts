@@ -18,6 +18,7 @@ export type Question = {
 
 export type Quiz = {
   id: QuizId;
+  tech: string;
   title: string;
   minutes: number;
   questions: Question[];

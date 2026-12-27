@@ -6,6 +6,9 @@ import { useAttempts } from '@/features/attempts/useAttempts';
 import { getActiveSession } from '@/features/library/getActiveSession';
 import { useState } from 'react';
 import { ResumeBanner } from '@/features/library/ResumeBanner';
+import { useSearchParams } from 'react-router';
+import { FilterSelect } from '@/components/FilterSelect';
+import { filterByTech, getTechOptions } from '@/features/filters/techFilters';
 
 const { quizzes, status } = importQuizzes();
 
@@ -13,6 +16,8 @@ export function LibraryPage() {
   const { attempts, isLoading, error } = useAttempts();
   const [active] = useState(getActiveSession);
   const activeQuiz = quizzes.find((q) => q.id === active?.quizId);
+  const [params, setParams] = useSearchParams();
+  const tech = params.get('tech') ?? 'all';
 
   if (isLoading) return <p>Loading…</p>;
 
@@ -26,7 +31,15 @@ export function LibraryPage() {
         <ResumeBanner quizId={activeQuiz.id} title={activeQuiz.title} />
       )}
 
-      {quizzes.map((quiz) => (
+      <FilterSelect
+        label="Tech"
+        allLabel="All tech"
+        options={getTechOptions(quizzes)}
+        value={tech}
+        onChange={(next) => setParams({ tech: next })}
+      />
+
+      {filterByTech(quizzes, tech).map((quiz) => (
         <QuizSummaryCard
           key={quiz.id}
           quizSummary={toQuizSummary(quiz, attempts)}
