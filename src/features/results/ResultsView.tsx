@@ -93,7 +93,10 @@ export const ResultsView = ({
               Practice wrong ({wrong.length})
             </Button>
           )}
-          <Link to={`/quiz/${quiz.id}`} className="px-4 py-2 border rounded-md">
+          <Link
+            to={`/quiz/${quiz.id}`}
+            className="flex justify-center items-center hover:bg-accent px-4 py-2 border rounded-md h-9 transition-colors hover:text-accent-foreground"
+          >
             Retake full test
           </Link>
         </div>
