@@ -4,33 +4,24 @@ import { Link, NavLink } from 'react-router';
 export function Navbar() {
   const getNavLinkClass = ({ isActive }: { isActive: boolean }) =>
     cn(
-      'px-3 py-2 transition-colors',
+      'px-3 py-2 hover:text-white/80 transition-colors',
       isActive ? 'font-bold border-b-2 border-white' : '',
     );
 
   return (
-    <header>
-      <nav className="flex justify-between items-center py-2 text-white">
-        <Link
-          to="/"
-          style={{
-            fontWeight: 'bold',
-            fontSize: '1.25rem',
-            textDecoration: 'none',
-          }}
-        >
-          Quiz App
-        </Link>
+    <nav className="flex justify-between items-center py-2 text-white">
+      <Link to="/" className="font-bold text-xl no-underline">
+        Quiz App
+      </Link>
 
-        <div style={{ display: 'flex', gap: '1rem' }}>
-          <NavLink to="/" className={getNavLinkClass} end>
-            Library
-          </NavLink>
-          <NavLink to="/history" className={getNavLinkClass}>
-            History
-          </NavLink>
-        </div>
-      </nav>
-    </header>
+      <div className="flex items-center gap-4">
+        <NavLink to="/" className={getNavLinkClass} end>
+          Library
+        </NavLink>
+        <NavLink to="/history" className={getNavLinkClass}>
+          History
+        </NavLink>
+      </div>
+    </nav>
   );
 }
