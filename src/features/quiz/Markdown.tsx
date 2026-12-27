@@ -1,4 +1,5 @@
 import ReactMarkdown from 'react-markdown';
+import { CodeBlock } from './CodeBlock';
 
 export const Markdown = ({
   children,
@@ -16,6 +17,12 @@ export const Markdown = ({
           {children}
         </pre>
       ),
+      code: ({ className, children }) =>
+        className?.startsWith('language-') ? (
+          <CodeBlock code={String(children).replace(/\n$/, '')} />
+        ) : (
+          <code className="bg-muted px-1 rounded">{children}</code>
+        ),
     }}
   >
     {children}

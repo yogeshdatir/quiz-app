@@ -37,7 +37,7 @@ export const ResultsView = ({
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col flex-1 gap-4 mx-auto w-full max-w-3xl">
       <h1 className="font-bold text-4xl">
         {quiz.title} {attempt.mode === 'practice' && '· Practice'}
       </h1>

@@ -33,6 +33,6 @@ export type AttemptResult = {
   reviews: QuestionReview[];
 };
 
-export type TopicMiss = { topic: string; misses: number };
+export type TopicMiss = { topic: string; misses: number; asked: number };
 export type ReviewFilter = 'all' | 'wrong';
 export type HistoryFilter = 'all' | QuizId;

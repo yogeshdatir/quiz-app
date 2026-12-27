@@ -6,6 +6,7 @@ import { ScoreTrend } from '@/features/history/ScoreTrend';
 import { TestFilter } from '@/features/history/TestFilter';
 import { WeakTopics } from '@/features/history/WeakTopics';
 import { importQuizzes } from '@/features/import/importQuizzes';
+import { SummaryTiles } from '@/features/history/SummaryTiles';
 
 const { quizzes } = importQuizzes();
 
@@ -30,6 +31,7 @@ export function HistoryPage() {
         <p>No attempts yet.</p>
       ) : (
         <>
+          <SummaryTiles rows={rows} />
           <ScoreTrend rows={rows} />
           <AttemptList rows={rows} />
           <WeakTopics topics={weakTopics} />

@@ -13,6 +13,8 @@ import { useCountdown } from './useCountDown';
 import { usePersistedSession } from './usePersistedSession';
 import { useSubmitAttempt } from './useSubmitAttempt';
 import { createFullSession, formatTime } from './utils';
+import { getTimerColor } from './getTimerColor';
+import { useQuizShortcuts } from './useQuizShortcuts';
 
 export const QuizRunner = ({ quiz }: { quiz: Quiz }) => {
   const navigate = useNavigate();
@@ -68,11 +70,22 @@ export const QuizRunner = ({ quiz }: { quiz: Quiz }) => {
     else void submit();
   };
 
+  useQuizShortcuts({
+    onChoose: (i) => {
+      const value = session.optionOrder[questionId]?.[i];
+      if (value) select(value);
+    },
+    onPrevious: () => currentIndex > 0 && goTo(currentIndex - 1),
+    onNext: () =>
+      currentIndex < questionIds.length - 1 && goTo(currentIndex + 1),
+    onFlag: toggleFlag,
+  });
+
   if (!question)
     return <Button onClick={exit}>Quiz has changed. Exit test</Button>;
 
   return (
-    <div className="flex flex-col flex-1 gap-4">
+    <div className="flex flex-col flex-1 gap-4 mx-auto w-full max-w-3xl">
       <header className="flex justify-between items-center">
         <Button
           variant="link"
@@ -81,7 +94,9 @@ export const QuizRunner = ({ quiz }: { quiz: Quiz }) => {
         >
           Exit test
         </Button>
-        <span className="p-2 border-2 rounded font-mono">
+        <span
+          className={`rounded border-2 p-2 font-mono tabular-nums ${getTimerColor(secondsLeft)}`}
+        >
           {secondsLeft === null ? 'Practice' : formatTime(secondsLeft)}
         </span>
       </header>
@@ -140,6 +155,10 @@ export const QuizRunner = ({ quiz }: { quiz: Quiz }) => {
             Next
           </Button>
         </div>
+
+        <p className="text-muted-foreground text-xs text-center">
+          1–4 answer · ← → move · M mark
+        </p>
 
         <QuestionNavigator
           questionIds={questionIds}

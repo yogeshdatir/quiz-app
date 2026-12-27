@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import type { Plugin } from 'vite';
 
-const DIR = 'attempts';
+const DIR = 'quizzes/attempts';
 
 export const attemptsPlugin = (): Plugin => ({
   name: 'attempts',

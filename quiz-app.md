@@ -17,10 +17,15 @@ A local, single-user app for taking timed MCQ tests written in Markdown, with hi
 | Navigation | One top bar (Library, History) with the current page highlighted, using `NavLink` | Shows where you are | ✅ |
 | Answer review | Accordion | Scan all, open only what is needed | ✅ |
 | History filter | Dropdown (native `<select>`) | Stays compact as tests are added | ✅ |
+| Quiz loading | `import.meta.glob`, no Import button | Edits reload by themselves in `yarn dev` | ✅ |
+| UI components | shadcn on Base UI, Recharts for charts | Use `multiple` and `render`, not Radix's `type` and `asChild` | ✅ |
+| Quiz layout | Previous and Next under the options, grid and Submit in the footer, page scrolls | A pinned scroll area was tried and dropped | ✅ |
+| Width | `max-w-3xl`, wider on large screens | Readable lines without feeling narrow | 🟡 |
+| Result status | Pass ≥ 70%, borderline 50–69%, fail below 50%, practice separate | Scan results by color and label | 🟡 |
 | Quiz source | Markdown files in the repo | Easy to write and version | ✅ |
-| History storage | One JSON file per attempt | No backend or database, very few Git conflicts | 🟡 |
-| Saving attempts | Small Vite dev server plugin | Works in any browser with `yarn dev` | 🟡 |
-| Quiz format | One file per test, including answers | Easier to parse | 🟡 |
+| History storage | One JSON file per attempt | No backend or database, very few Git conflicts | ✅ |
+| Saving attempts | Small Vite dev server plugin | Works in any browser with `yarn dev` | ✅ |
+| Quiz format | One file per test, including answers | Easier to parse | ✅ |
 | Retry wrong answers | Untimed practice, not scored | Memory would inflate the score | 🟡 |
 | Full retake | All questions, shuffled options, marked as retake | Still a full assessment | 🟡 |
 
@@ -40,7 +45,7 @@ flowchart LR
   L -->|History| H[History]
   Q -->|Submit or time up| R[Results]
   Q -->|Exit, confirmed| L
-  R -->|Retry wrong| Q
+  R -->|Practice wrong or retake| Q
   R -->|Done| L
   R -->|History| H
   H -->|Select attempt| R
@@ -51,10 +56,10 @@ flowchart LR
 
 | Screen | Route | Shows | Actions |
 |---|---|---|---|
-| Library | `/` | Tests, question count, time limit, best score | Import, Start, History |
-| Take quiz | `/quiz/:id` | Timer, question, options, progress | Previous, Next, Exit, Submit |
-| Results | `/results/:id` | Score, time used, change since last, review | Filter, Expand all, Retry, Done |
-| History | `/history` | Past attempts, score trend, weak topics | Filter, Export CSV, open an attempt |
+| Library | `/` | Tests, question count, time limit, first and best score, import errors | Start, Resume, History |
+| Take quiz | `/quiz/:quizId` | Timer, question, options, question grid | Previous, Next, Clear, Mark, Next unanswered, Exit, Submit |
+| Results | `/results/:id` | Score, time used, change since last, review | Filter, Expand all, Practice wrong, Retake, Done |
+| History | `/history` | Summary tiles, score trend, past attempts, accuracy by topic | Filter by test, open an attempt |
 
 ## Test rules
 
@@ -63,20 +68,23 @@ flowchart LR
 - Browser Back asks before leaving. Leaving keeps the session, and the timer keeps running.
 - Library shows Resume while a test is running; other tests can't be started.
 - Forward or Resume restores the same session. If time has run out, it submits and shows Results.
-- Only Start creates a session. After Submit or Exit, going back to `/quiz/:id` redirects and never starts a new attempt.
 - Blocking Back needs `useBlocker`, so use `createBrowserRouter`.
 - Each answer is autosaved. Save the end time so a refresh keeps the correct time left.
 - Unanswered questions show as "Skipped" in Results.
 - Clear selection removes an answer. Questions can be marked for review.
 - A numbered grid shows answered, unanswered, current and marked questions, and jumps to any of them. Next unanswered skips to the next gap.
 - The review shows the question, code, all options, your answer, the correct answer and why.
+- The timer turns amber at 3 minutes and red at 1 minute.
+- Keys: `1`–`4` answer, `←` `→` move, `M` mark.
 
 ## Data
 
 ```
-src/quizzes/  one .md file per test
-attempts/   one .json file per attempt
-plugins/    attempts.ts (GET and POST /api/attempts)
+quizzes/
+  tests/      one .md file per test
+  attempts/   one .json file per attempt
+plugins/
+  attempts.ts (GET and POST /api/attempts)
 ```
 
 Types live in `src/types/` and are the single source of truth. An attempt stores only what happened (answers, mode, times); scores, retakes and weak topics are derived.
@@ -88,7 +96,7 @@ Types live in `src/types/` and are the single source of truth. An attempt stores
 ## Creating quizzes with any AI
 
 1. Copy the prompt below into any AI assistant and fill in the `[brackets]`.
-2. Save the result as `src/quizzes/[topic]-test-[n].md`. Use a new filename: the name is the quiz ID, and history depends on it.
+2. Save the result as `quizzes/tests/[topic]-test-[n].md`. Use a new filename: the name is the quiz ID, and history depends on it.
 3. Run `yarn dev` and check the Library for import errors.
 4. To edit a quiz you've already taken, save it under a new filename, or old scores may change.
 
@@ -152,11 +160,20 @@ Reviewing answers shows you the test in advance. To avoid that, ask a second AI 
 
 | Pattern | Use in this app |
 |---|---|
+| Controlled components | The History filter value lives in the URL |
+| Discriminated unions | A practice session can't have a timer |
 | Layout routes | Navigation wraps every screen except the test |
 | Custom hooks | `useAttempts()` hides how history is stored |
 | Lifted state | The review list owns which accordion rows are open |
 | Derived state | Compute score and weak topics from attempts |
 
+## Not built yet
+
+| Item | Detail |
+|---|---|
+| Only Start creates a session | Opening `/quiz/:quizId` directly still starts a new attempt |
+| Shuffled options on retake | Options keep their file order |
+
 ## Wireframe limits
 
-The wireframe uses sample data. Its quiz has 3 questions, the timer doesn't run, and Import and Export only show a sample message. It still shows "Retry wrong only", without practice mode or a full retake.
+The wireframe uses sample data and isn't kept in step with every code change. Its timer doesn't run, and it still shows Import, Export and "Retry wrong only".

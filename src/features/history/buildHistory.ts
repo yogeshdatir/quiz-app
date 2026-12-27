@@ -1,5 +1,6 @@
 import { getScore } from '@/features/attempts/getScore';
-import type { Attempt, HistoryFilter, Quiz, TopicMiss } from '@/types';
+import type { Attempt, HistoryFilter, Quiz } from '@/types';
+import { getWeakTopics } from './getWeakTopics';
 
 export type HistoryRow = {
   attempt: Attempt;
@@ -47,10 +48,5 @@ export const buildHistory = (
     }
   }
 
-  const weakTopics: TopicMiss[] = [...misses]
-    .map(([topic, count]) => ({ topic, misses: count }))
-    .sort((a, b) => b.misses - a.misses)
-    .slice(0, 5);
-
-  return { rows, weakTopics };
+  return { rows, weakTopics: getWeakTopics(quizzes, selected) };
 };

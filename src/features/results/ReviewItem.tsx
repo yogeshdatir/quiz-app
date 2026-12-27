@@ -20,10 +20,18 @@ export const ReviewItem = ({
       ? '– Skipped'
       : '✗ Wrong';
 
+  const color = isCorrect
+    ? 'text-green-400'
+    : selectedOptionId === null
+      ? 'text-amber-400'
+      : 'text-red-400';
+
   return (
     <AccordionItem value={question.id}>
       <AccordionTrigger>
-        Q{number} · {question.topic} · {status}
+        <span>
+          Q{number} · {question.topic} · <span className={color}>{status}</span>
+        </span>
       </AccordionTrigger>
       <AccordionContent className="flex flex-col gap-3">
         <Markdown>{question.text}</Markdown>

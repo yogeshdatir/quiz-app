@@ -1,28 +1,45 @@
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import type { QuizSummary } from '@/pages/LibraryPage';
 import { Link } from 'react-router';
+import { getStatus, STATUS_STYLES } from '@/features/results/status';
+import type { QuizSummary } from '@/types';
 
-interface Props {
-  quizSummary: QuizSummary;
-}
+type Props = { quizSummary: QuizSummary; disabled: boolean };
 
-const QuizSummaryCard = ({ quizSummary }: Props) => {
+const QuizSummaryCard = ({ quizSummary, disabled }: Props) => {
+  const { id, title, questionCount, minutes, firstScore, bestScore } =
+    quizSummary;
+  const style =
+    bestScore === null
+      ? null
+      : STATUS_STYLES[getStatus(bestScore, questionCount, 'full')];
+
   return (
-    <Card className="p-4">
-      <CardContent className="flex flex-row justify-between items-center px-0">
-        <div>
-          <p>{quizSummary.title}</p>
-          <p className="text-muted-foreground text-xs">
-            {quizSummary.questionCount} Q · {quizSummary.minutes} min · best{' '}
-            {quizSummary.bestScore}
-          </p>
-        </div>
-        <Link to={`/quiz/${quizSummary.id}`}>
-          <Button>Start Quiz</Button>
+    <div
+      className={`flex items-center justify-between rounded-md border border-l-4 p-4 ${style?.border ?? ''}`}
+    >
+      <div>
+        <p className="font-semibold">{title}</p>
+        <p className="text-muted-foreground text-sm">
+          {questionCount} questions · {minutes} min
+        </p>
+        <p className={`text-sm ${style?.text ?? 'text-muted-foreground'}`}>
+          {style
+            ? `${style.label} · First ${firstScore} · Best ${bestScore}`
+            : 'Not attempted'}
+        </p>
+      </div>
+      {disabled ? (
+        <span
+          aria-disabled="true"
+          className="opacity-50 px-4 py-2 border rounded-md"
+        >
+          Start
+        </span>
+      ) : (
+        <Link to={`/quiz/${id}`} className="px-4 py-2 border rounded-md">
+          Start
         </Link>
-      </CardContent>
-    </Card>
+      )}
+    </div>
   );
 };
 

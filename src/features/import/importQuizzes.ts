@@ -1,7 +1,7 @@
 import type { ImportStatus, Quiz } from '@/types';
 import { parseQuiz } from './parseQuiz';
 
-const files = import.meta.glob<string>('/quizzes/*.md', {
+const files = import.meta.glob<string>('/quizzes/tests/*.md', {
   query: '?raw',
   import: 'default',
   eager: true,
