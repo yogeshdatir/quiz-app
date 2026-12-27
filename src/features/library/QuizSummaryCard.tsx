@@ -35,7 +35,10 @@ const QuizSummaryCard = ({ quizSummary, disabled }: Props) => {
           Start
         </span>
       ) : (
-        <Link to={`/quiz/${id}`} className="px-4 py-2 border rounded-md">
+        <Link
+          to={`/quiz/${id}`}
+          className="inline-block hover:bg-accent px-4 py-2 border rounded-md transition-colors hover:text-accent-foreground"
+        >
           Start
         </Link>
       )}
