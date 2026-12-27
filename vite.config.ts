@@ -2,10 +2,11 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import path from 'path';
 import tailwindcss from '@tailwindcss/vite';
+import { attemptsPlugin } from './plugins/attempts.ts';
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), attemptsPlugin()],
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),

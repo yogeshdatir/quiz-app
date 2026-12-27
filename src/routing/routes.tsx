@@ -1,25 +1,23 @@
-import type { RouteObject } from 'react-router';
-import { RootLayout } from './RootLayout';
+import { createBrowserRouter } from 'react-router';
+import { HistoryPage } from '../pages/HistoryPage';
 import { LibraryPage } from '../pages/LibraryPage';
 import QuizPage from '../pages/QuizPage';
+import { FocusLayout } from './FocusLayout';
+import { RootLayout } from './RootLayout';
+import { ResultsPage } from '@/pages/ResultsPage';
 
-export const appRoutes: RouteObject[] = [
+export const router = createBrowserRouter([
   {
-    path: '/',
     element: <RootLayout />,
     children: [
-      {
-        index: true,
-        element: <LibraryPage />,
-      },
-      {
-        path: 'quiz/:quizId',
-        element: <QuizPage />,
-      },
-      {
-        path: '*',
-        element: <div>Not Found</div>,
-      },
+      { path: '/', element: <LibraryPage /> },
+      { path: 'history', element: <HistoryPage /> },
+      { path: 'results/:id', element: <ResultsPage /> },
+      { path: '*', element: <div>Not Found</div> },
     ],
   },
-];
+  {
+    element: <FocusLayout />,
+    children: [{ path: 'quiz/:quizId', element: <QuizPage /> }],
+  },
+]);

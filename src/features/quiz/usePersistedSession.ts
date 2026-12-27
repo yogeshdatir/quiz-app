@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { QuizSession } from '@/types';
 
 export const usePersistedSession = (
@@ -16,7 +16,10 @@ export const usePersistedSession = (
     localStorage.setItem(key, JSON.stringify(session));
   }, [key, session]);
 
-  const clearSession = (): void => localStorage.removeItem(key);
+  const clearSession = useCallback(
+    (): void => localStorage.removeItem(key),
+    [key],
+  );
 
   return { session, setSession, clearSession };
 };

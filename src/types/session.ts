@@ -8,6 +8,7 @@ type BaseSession = {
   answers: Answers;
   currentIndex: number;
   startedAt: string;
+  flagged?: QuestionId[];
 };
 
 export type QuizSession =

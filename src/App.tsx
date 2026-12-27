@@ -1,10 +1,13 @@
-import { useRoutes } from 'react-router';
-import { appRoutes } from './routing/routes';
+import { RouterProvider } from 'react-router/dom';
 import { QuizContextProvider } from './context/QuizContext';
+import { router } from './routing/routes';
 
 function App() {
-  const element = useRoutes(appRoutes);
-  return <QuizContextProvider>{element}</QuizContextProvider>;
+  return (
+    <QuizContextProvider>
+      <RouterProvider router={router} />
+    </QuizContextProvider>
+  );
 }
 
 export default App;
