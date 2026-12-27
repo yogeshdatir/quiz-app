@@ -34,7 +34,7 @@ export const FilterSelect = ({
       <SelectTrigger aria-label={label} className="w-56">
         <SelectValue />
       </SelectTrigger>
-      <SelectContent alignItemWithTrigger={true}>
+      <SelectContent alignItemWithTrigger={false}>
         {items.map((item) => (
           <SelectItem key={item.value} value={item.value}>
             {item.label}
