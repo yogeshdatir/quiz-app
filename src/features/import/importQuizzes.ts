@@ -23,6 +23,10 @@ export const importQuizzes = (): { quizzes: Quiz[]; status: ImportStatus } => {
     }
   }
 
+  quizzes.sort((a, b) =>
+    a.id.localeCompare(b.id, undefined, { numeric: true }),
+  );
+
   const questionCount = quizzes.reduce((sum, q) => sum + q.questions.length, 0);
   return {
     quizzes,
