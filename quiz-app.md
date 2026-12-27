@@ -16,7 +16,8 @@ A local, single-user app for taking timed MCQ tests written in Markdown, with hi
 | Test screen | No navigation, scores or answers | No distractions | ✅ |
 | Navigation | One top bar (Library, History) with the current page highlighted, using `NavLink` | Shows where you are | ✅ |
 | Answer review | Accordion | Scan all, open only what is needed | ✅ |
-| History filter | Dropdown (native `<select>`) | Stays compact as tests are added | ✅ |
+| History filter | Dropdown (shadcn `Select`) | Stays compact and matches the app's style | ✅ |
+| Score chart | Area chart of full attempts, with a 70% pass line and status-colored points | Shows progress against the target | ✅ |
 | Quiz loading | `import.meta.glob`, no Import button | Edits reload by themselves in `yarn dev` | ✅ |
 | UI components | shadcn on Base UI, Recharts for charts | Use `multiple` and `render`, not Radix's `type` and `asChild` | ✅ |
 | Quiz layout | Previous and Next under the options, grid and Submit in the footer, page scrolls | A pinned scroll area was tried and dropped | ✅ |
