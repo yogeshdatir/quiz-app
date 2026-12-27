@@ -12,7 +12,7 @@ export function RootLayout() {
       </header>
 
       {/* Responsive main content container */}
-      <main className="flex-1 mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full max-w-7xl">
+      <main className="flex flex-col flex-1 mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full max-w-7xl">
         <Outlet />
       </main>
     </div>
